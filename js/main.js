@@ -2119,6 +2119,10 @@ function recalcOrderFromInput(currentId, mode) {          // mode: "pct" or "pri
     }
 
     writeTradeStamp(currentId, mode === "pct" ? "Pct" : "Price");
+
+    // clear both boxes so only the "%" and "$" placeholders show again
+    $("#newPercentage" + currentId).val("");
+    $("#newPrice" + currentId).val("");
 }
 
 $(document.body).on('click', ".recalcNewPercentage", function () {
