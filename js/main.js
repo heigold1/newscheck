@@ -573,6 +573,8 @@ Not using the individual refresh anymore but I'll keep it here just in case
     newNewsEntry += "           <span class='toolbarDivider'></span>";
     newNewsEntry += "           <span class='toolbarGroup'>";
     newNewsEntry += "               <span id='bigchartsLink" + newIdNumber + "' class='fidelityLink' tabindex='-1'></span>";
+    newNewsEntry += "               <button id='lookupButton" + newIdNumber + "' class='lookupButton' type='button' title='Open this symbol in newslookup'>Lookup</button>";
+    newNewsEntry += "               <button id='etradeOrderButton" + newIdNumber + "' class='etradeOrderButton' type='button' title='Place this order on E*TRADE'>E*T</button>";
     newNewsEntry += "               <span class='bigChartsTime' id='bigChartsTime" + newIdNumber + "' tabindex='-1'></span>";
     newNewsEntry += "           </span>";
     newNewsEntry += "       </div>";
@@ -1700,6 +1702,46 @@ $(document.body).on('click', ".controlButton", function(){
 	}
 
 });  // when the user clicks the "start" button
+
+
+// Lookup button: opens this row's symbol in newslookup (new tab)
+$(document.body).on('click', ".lookupButton", function(){
+
+    var rowId  = $(this).attr("id").replace("lookupButton", "");
+    var symbol = $.trim($("#symbol" + rowId).val()).toUpperCase();
+
+    if (symbol === "") return;          // no symbol typed in this row yet
+
+    window.open("../newslookup/index.php?symbol=" + encodeURIComponent(symbol) + "&check-sec=1", "_blank");
+});
+
+// E*T button: places this row's order on E*TRADE, using newslookup's order script
+$(document.body).on('click', ".etradeOrderButton", function(){
+
+    var rowId     = $(this).attr("id").replace("etradeOrderButton", "");
+    var symbol    = $.trim($("#symbol" + rowId).val()).toUpperCase();
+    var orderStub = $.trim(symbol + " " + $.trim($("#orderInput" + rowId).val()));   // same text the Copy button builds
+
+    if (symbol === "" || orderStub.indexOf("BUY") === -1) { alert("No order in this row yet."); return; }
+
+    if (!confirm("Place this order on E*TRADE?\n\n" + orderStub.split("--")[0])) return;   // delete this line for no confirmation
+
+    $.ajax({
+        url: '../newslookup/etrade-order-chat-gpt.php',
+        type: 'POST',
+        data: { order_stub: orderStub },
+        dataType: 'json',
+        success: function (response) {
+            console.log("E*TRADE response:", response);
+            if (response.success === true) alert("\u2705 " + symbol + " order placed successfully!");
+            else                           alert("\u274C " + symbol + " order failed at " + response.stage);
+        },
+        error: function (xhr) {
+            console.error("E*TRADE order error:", xhr.status, xhr.responseText);
+            alert("\u274C " + symbol + " order did not go through:\n\n" + String(xhr.responseText || "HTTP " + xhr.status).slice(0, 300));
+        }
+    });
+});
 
 
 // When the user clicks on the "D" (for down) button, to lower the percentage down 1 percent at a time. 
