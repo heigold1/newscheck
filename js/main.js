@@ -546,37 +546,36 @@ Not using the individual refresh anymore but I'll keep it here just in case
 	newNewsEntry += "	</div>";
 	newNewsEntry += "	<input id='offerPrice" + newIdNumber + "' class='offerPrice'>";
 	newNewsEntry += " 	<div class='newsContainer'>"; 
-	newNewsEntry += "		<div class='symbolCheckBox' tabindex='-1'>"
-	newNewsEntry +=	"			<span class='symbolCheckBoxLabel'>" 
-    newNewsEntry += "               <input type='text' id='newPercentage" + newIdNumber + "' class='newPercentage' placeholder='%' title='New % below the previous close' style='width:40px;'>";
+	   newNewsEntry += "       <div class='symbolCheckBox' tabindex='-1'>";
+    newNewsEntry += "           <span class='toolbarGroup'>";
+    newNewsEntry += "               <input type='text' id='newPercentage" + newIdNumber + "' class='newPercentage' placeholder='%' title='New % below the previous close'>";
     newNewsEntry += "               <button id='recalcNewPercentage" + newIdNumber + "' class='recalcNewPercentage' type='button' title='Recalculate the order at this % below the previous close'>%</button>";
-    newNewsEntry += "               <input type='text' id='newPrice" + newIdNumber + "' class='newPrice' placeholder='$' title='New entry price' style='width:55px;'>";
+    newNewsEntry += "               <input type='text' id='newPrice" + newIdNumber + "' class='newPrice' placeholder='$' title='New entry price'>";
     newNewsEntry += "               <button id='recalcNewPrice" + newIdNumber + "' class='recalcNewPrice' type='button' title='Recalculate the order at this price'>$</button>";
-	newNewsEntry += "			</span> "; 
-	newNewsEntry += "			&nbsp;";
-    newNewsEntry += "           <label for='amountSpending" + newIdNumber+ "''>$ Spend</label>"; 
-    newNewsEntry += "           <input type='text' id='amountSpending"  + newIdNumber + "' class='amountSpending' value='250'>"; 
-	newNewsEntry += "			<input type='checkbox' class='checkPK' id='checkPK" + newIdNumber + "' value='1'>PK";
-	newNewsEntry += "			<input type='checkbox' class='checkBB' id='checkBB" + newIdNumber + "' value='1'>BB"; 
-	newNewsEntry += "			<button class='copyOrderToClipboard' id='copyOrderToClipboard" + newIdNumber + "' type='button'>Copy</button>";
-	newNewsEntry += " 		<div class='downButtonDiv'>"; 
-	newNewsEntry += "				<button id='downButton" + newIdNumber + "' class='downButton' type='button'>D</button>"; 
-	newNewsEntry += "			</div>"; 
-	newNewsEntry += "			<div class='doubleButtonDiv'>"; 
-	newNewsEntry += "				<button id='doubleButton" + newIdNumber + "' class='doubleButton' type='button'>DOU</button>"; 
-	newNewsEntry += "			</div>"; 
-	newNewsEntry += "			&nbsp;<div class='lowSeparation'>"
-	newNewsEntry += "				<button id='lowSeparation" + newIdNumber + "' class='lowSeparation' type='button'>L</button>"; 
-	newNewsEntry += "			</div>";
-	newNewsEntry += "			<div class='bigChartsSeparation'>"; 
-  newNewsEntry += "				<button id='bigChartsSeparation" + newIdNumber + "' class='bigChartsSeparation' type='button'>B</button>"; 
-	newNewsEntry += "			</div>";
-//	newNewsEntry += "			&nbsp; <button class='emailOrder' id='emailOrder" + newIdNumber + "' type='button'>Email</button>"; 
-	newNewsEntry += "           &nbsp; <button class='bigCharts' id='getBigCharts" + newIdNumber + "' type='button'>BigChrt</button>"; 
-  newNewsEntry += "     <span id='bigchartsLink" + newIdNumber + "' tabIndex='-1'>..</span> "	; 
-	newNewsEntry += "           $<span class='bigChartsLast' id='bigChartsLast" + newIdNumber + "' tabindex='-1'>0.0</span> (<span class='bigChartsPercentage' +  id='bigChartsPercentage" + newIdNumber + "' tabindex='-1'>0.0</span>%)"; 
-	newNewsEntry += "           <span class='bigChartsTime' id='bigChartsTime" + newIdNumber + "' tabindex='-1'></span>" 	
-	newNewsEntry += "		</div>"; 
+    newNewsEntry += "           </span>";
+    newNewsEntry += "           <span class='toolbarDivider'></span>";
+    newNewsEntry += "           <span class='toolbarGroup'>";
+    newNewsEntry += "               <label for='amountSpending" + newIdNumber + "'>$ Spend</label>";
+    newNewsEntry += "               <input type='text' id='amountSpending" + newIdNumber + "' class='amountSpending' value='250'>";
+    newNewsEntry += "           </span>";
+    newNewsEntry += "           <span class='toolbarDivider'></span>";
+    newNewsEntry += "           <span class='toolbarGroup'>";
+    newNewsEntry += "               <label><input type='checkbox' class='checkPK' id='checkPK" + newIdNumber + "' value='1'>PK</label>";
+    newNewsEntry += "               <label><input type='checkbox' class='checkBB' id='checkBB" + newIdNumber + "' value='1'>BB</label>";
+    newNewsEntry += "           </span>";
+    newNewsEntry += "           <span class='toolbarDivider'></span>";
+    newNewsEntry += "           <span class='toolbarGroup'>";
+    newNewsEntry += "               <button class='copyOrderToClipboard' id='copyOrderToClipboard" + newIdNumber + "' type='button' title='Copy the order'>Copy</button>";
+    newNewsEntry += "               <button id='downButton" + newIdNumber + "' class='downButton' type='button' title='Move the entry 0.25% lower'>D</button>";
+    newNewsEntry += "               <button id='lowSeparation" + newIdNumber + "' class='lowSeparation' type='button' title='10% below the current low (copies the order)'>L</button>";
+    newNewsEntry += "               <button id='bigChartsSeparation" + newIdNumber + "' class='bigChartsSeparation' type='button' title='10% below the last BigCharts price'>B</button>";
+    newNewsEntry += "           </span>";
+    newNewsEntry += "           <span class='toolbarDivider'></span>";
+    newNewsEntry += "           <span class='toolbarGroup'>";
+    newNewsEntry += "               <span id='bigchartsLink" + newIdNumber + "' class='fidelityLink' tabindex='-1'></span>";
+    newNewsEntry += "               <span class='bigChartsTime' id='bigChartsTime" + newIdNumber + "' tabindex='-1'></span>";
+    newNewsEntry += "           </span>";
+    newNewsEntry += "       </div>";
 	newNewsEntry += "		<div class='newsLinks' tabindex='-1'> "; 
 	newNewsEntry += " 			<span class='storedLinkLabel' tabIndex='-1'>Yahoo:</span> "; 
 	newNewsEntry += " 			<div id='storedYahooLink" + newIdNumber + "' class='storedLink' tabIndex='-1'></div> "; 
@@ -703,7 +702,7 @@ var cikNumber = $("#cikNumber" + currentId).html();
 
  				// yahoo main 
 
-				$("#bigchartsLink" + currentId).html("<a target='_blank' href='https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=" + originalSymbol + "&rand=" + Math.random() + "'>..</a>"); 
+                $("#bigchartsLink" + currentId).html("<a target='_blank' title='Open " + originalSymbol + " on Fidelity' href='https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=" + originalSymbol + "&rand=" + Math.random() + "'>Fidelity</a>"); 
 
 				if (yahooFirstLinkTitle != "")
 				{
@@ -1730,26 +1729,6 @@ $(document.body).on('click', ".downButton", function(){
 
 }); 
 
-// When the user clicks on the "DOU" (for double the amount of shares) button, to increase the amount of shares by X2 
-$(document.body).on('click', ".doubleButton", function(){
-
-	currentId = $(this).attr("id"); 
-	currentId = currentId.replace("doubleButton", ""); 
-
-	var orderStub = $("#orderInput" + currentId).val();
-
-	var orderStringSplit = orderStub.split(" "); 
-
-	var numShares = parseInt(orderStringSplit[1]); 
-	numShares = numShares * 2; 
-
-	var newOrderStub = orderStringSplit[0] + " " + numShares + " " + orderStringSplit[2] + " " + orderStringSplit[3] + " " + orderStringSplit[4] + " " + orderStringSplit[5]; 
-
-	$("#orderInput" + currentId).val(newOrderStub); 
-
-}); 
-
-
 function smartRound(shares) {
     if (shares >= 1000) {
         return Math.round(shares / 100) * 100;  // Round to nearest 100
@@ -2278,21 +2257,6 @@ $(document.body).on('click', ".emailOrder", function(){
 	  });  // end of AJAX call 
 
 }); // end of e-mail trade button 
-
-
-    // Get the big charts delayed quote 
-$(document.body).on('click', ".bigCharts", function(){
-
-		currentId = $(this).attr("id");
-		currentId = currentId.replace("getBigCharts", ""); 
-
-    var symbol = $("#symbol" + currentId).val(); 
-    var site = "https://www.marketwatch.com/investing/stock/" + symbol; 
-    window.open(site, "_blank");  
-
-
-}); 
-
 
 $(document.body).on('click', ".tierOneButton", function(){
 	currentId = $(this).attr("id"); 

@@ -163,40 +163,34 @@
 	 			<div class="newsContainer"> 
 
 	 		 		<div class="symbolCheckBox" tabindex="-1">
-						<span class="symbolCheckBoxLabel" >
-							<input type="text" id="newPercentage1" class="newPercentage" placeholder="%" title="New % below the previous close" style="width:40px;">
+						<span class="toolbarGroup">
+							<input type="text" id="newPercentage1" class="newPercentage" placeholder="%" title="New % below the previous close">
 							<button id="recalcNewPercentage1" class="recalcNewPercentage" type="button" title="Recalculate the order at this % below the previous close">%</button>
-							<input type="text" id="newPrice1" class="newPrice" placeholder="$" title="New entry price" style="width:55px;">
+							<input type="text" id="newPrice1" class="newPrice" placeholder="$" title="New entry price">
 							<button id="recalcNewPrice1" class="recalcNewPrice" type="button" title="Recalculate the order at this price">$</button>
-						</span> 
-						&nbsp;
+						</span>
+						<span class="toolbarDivider"></span>
+						<span class="toolbarGroup">
 							<label for="amountSpending1">$ Spend</label>
 							<input type="text" id="amountSpending1" class="amountSpending" value="250">
-							<input type="checkbox" class="checkPK" id="checkPK1" value="1">PK
-							<input type="checkbox" class="checkBB" id="checkBB1" value="1">BB
-							<button class="copyOrderToClipboard" id="copyOrderToClipboard1" type="button">Copy</button>
-
-	 						<div class="downButtonDiv">
-	 							<button id="downButton1" class="downButton" type="button">D</button>
-	 						</div>
-
-	 						<div class="doubleButtonDiv">
-	 							<button id="doubleButton1" class="doubleButton" type="button">DOU</button>
-	 						</div>
-
-	 						<div class="lowSeparation">
-	 							<button id="lowSeparation1" class="lowSeparation" type="button">L</button>
-	 						</div>
-
-	 						<div class="bigChartsSeparation">
-	 							<button id="bigChartsSeparation1" class="bigChartsSeparation" type="button">B</button>
-	 						</div>
-
-<!--							&nbsp; <button class="emailOrder" id="emailOrder1" type="button">Email</button>   --> 
-							&nbsp; <button class="bigCharts" id="getBigCharts1" type="button">BigChrt</button>&nbsp;
-  		     				<span id='bigchartsLink1' tabIndex='-1'>..</span> 
-							$<span class="bigChartsLast" id="bigChartsLast1" tabindex="-1">0.0</span> (<span class="bigChartsPercentage" id="bigChartsPercentage1" tabindex="-1">0.0</span>%)
-							<span class=bigChartsTime" id="bigChartsTime1" tabindex="-1"></span>
+						</span>
+						<span class="toolbarDivider"></span>
+						<span class="toolbarGroup">
+							<label><input type="checkbox" class="checkPK" id="checkPK1" value="1">PK</label>
+							<label><input type="checkbox" class="checkBB" id="checkBB1" value="1">BB</label>
+						</span>
+						<span class="toolbarDivider"></span>
+						<span class="toolbarGroup">
+							<button class="copyOrderToClipboard" id="copyOrderToClipboard1" type="button" title="Copy the order">Copy</button>
+							<button id="downButton1" class="downButton" type="button" title="Move the entry 0.25% lower">D</button>
+							<button id="lowSeparation1" class="lowSeparation" type="button" title="10% below the current low (copies the order)">L</button>
+							<button id="bigChartsSeparation1" class="bigChartsSeparation" type="button" title="10% below the last BigCharts price">B</button>
+						</span>
+						<span class="toolbarDivider"></span>
+						<span class="toolbarGroup">
+							<span id="bigchartsLink1" class="fidelityLink" tabindex="-1"></span>
+							<span class="bigChartsTime" id="bigChartsTime1" tabindex="-1"></span>
+						</span>
 					</div>
 
 	 		 		<div class="newsLinks" tabindex="-1">
