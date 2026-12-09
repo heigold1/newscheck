@@ -704,8 +704,13 @@ function getYahoo($modifiedSymbol)
 } // if ($which_website == "yahoo")
 
 
-// Asks E*TRADE for the current price and previous close of a list of symbols (25 per call).
-// Returns array('SYM' => array('current' => 1.23, 'prev_close' => 1.50)).
+// Same rule as the IB screener (C:\TWS API\...\MarketDataPanel.java): ((avg_volume > 200) && (symbol_length < 5) && (last > 0.10))
+// IB counts volume in lots of 100 shares, so 200 = 20,000 shares/day. E*TRADE's averageVolume is in plain shares.
+const HALT_MIN_AVG_VOLUME = 20000;   // halted stocks averaging this many shares/day or fewer are dropped (AGXI, Dec 2026)
+const HALT_MIN_PRICE      = 0.10;    // ...and so are ones trading at or below this price
+
+// Asks E*TRADE for the current price, previous close and average volume of a list of symbols (25 per call).
+// Returns array('SYM' => array('current' => 1.23, 'prev_close' => 1.50, 'avg_volume' => 250000)).
 // Symbols E*TRADE gives no usable price for are left out, so the caller keeps them (better than missing a real one).
 function getHaltQuotes($symbols)
 {
@@ -746,7 +751,9 @@ function getHaltQuotes($symbols)
             $ext  = haltQuoteNum($all->ExtendedHourQuoteDetail->lastPrice);
             $current = (!$regularHours && $ext > 0) ? $ext : $last;
             if ($sym !== '' && $prev > 0 && $current > 0) {
-                $quotes[$sym] = array('current' => $current, 'prev_close' => $prev);
+                $quotes[$sym] = array('current'    => $current,
+                                      'prev_close' => $prev,
+                                      'avg_volume' => (float) $all->averageVolume);   // shares/day (the "eTradeAVG" number)
             }
         }
     }
@@ -834,7 +841,7 @@ function getTradeHalts()
         $symbol         = strtoupper(trim($feed_item->title)); 
         $reasonCode     = trim($child->ReasonCode); 
 
-        if (strpos($symbol, '-') !== false || strpos($symbol, '.') !== false) {
+        if (!preg_match('/^[A-Za-z]+$/', $symbol)) {          // skip anything that isn't plain letters (SLG$!, ABC.W, XYZ-P, ...)
           continue;
         }
 
@@ -900,8 +907,15 @@ function getTradeHalts()
     $notDropping = function ($s) use ($haltQuotes) {
         return isset($haltQuotes[$s]) && $haltQuotes[$s]['current'] >= $haltQuotes[$s]['prev_close'];
     };
-    $haltSymbolList    = array_values(array_filter($haltSymbolList,    function ($s) use ($notDropping) { return !$notDropping($s); }));
-    $resumingTodayList = array_values(array_filter($resumingTodayList, function ($s) use ($notDropping) { return !$notDropping($s); }));
+    // ---- and drop super-thin / sub-dime stocks, same as the IB screener (5+ letter symbols skip this, like the screener) ----
+    $tooThin = function ($s) use ($haltQuotes) {
+        if (strlen($s) >= 5 || !isset($haltQuotes[$s])) return false;     // no E*TRADE quote -> keep it (better than missing a real one)
+        return $haltQuotes[$s]['avg_volume'] <= HALT_MIN_AVG_VOLUME
+            || $haltQuotes[$s]['current']    <= HALT_MIN_PRICE;
+    };
+    $keep = function ($s) use ($notDropping, $tooThin) { return !$notDropping($s) && !$tooThin($s); };
+    $haltSymbolList    = array_values(array_filter($haltSymbolList,    $keep));
+    $resumingTodayList = array_values(array_filter($resumingTodayList, $keep));
 
     // the alarm flags were switched on inside the loop - work them out again from what's left
     $returnArray['newHalts']      = count(array_diff($haltSymbolList, $orderSymbols)) > 0 ? 1 : 0;
