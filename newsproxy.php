@@ -708,6 +708,7 @@ function getYahoo($modifiedSymbol)
 // IB counts volume in lots of 100 shares, so 200 = 20,000 shares/day. E*TRADE's averageVolume is in plain shares.
 const HALT_MIN_AVG_VOLUME = 20000;   // halted stocks averaging this many shares/day or fewer are dropped (AGXI, Dec 2026)
 const HALT_MIN_PRICE      = 0.10;    // ...and so are ones trading at or below this price
+const HALT_MIN_DROP_PCT   = 10;      // halted stocks must be at least this % below yesterday's close to be shown
 
 // Asks E*TRADE for the current price, previous close and average volume of a list of symbols (25 per call).
 // Returns array('SYM' => array('current' => 1.23, 'prev_close' => 1.50, 'avg_volume' => 250000)).
@@ -902,10 +903,11 @@ function getTradeHalts()
         }
     }
 
-    // ---- only keep halted stocks that are DROPPING: ignore any at or above yesterday's close ----
+    // ---- only keep halted stocks that are down at least HALT_MIN_DROP_PCT% from yesterday's close ----
     $haltQuotes = getHaltQuotes(array_merge($haltSymbolList, $resumingTodayList));
     $notDropping = function ($s) use ($haltQuotes) {
-        return isset($haltQuotes[$s]) && $haltQuotes[$s]['current'] >= $haltQuotes[$s]['prev_close'];
+        return isset($haltQuotes[$s])
+            && $haltQuotes[$s]['current'] > $haltQuotes[$s]['prev_close'] * (1 - HALT_MIN_DROP_PCT / 100);
     };
     // ---- and drop super-thin / sub-dime stocks, same as the IB screener (5+ letter symbols skip this, like the screener) ----
     $tooThin = function ($s) use ($haltQuotes) {
