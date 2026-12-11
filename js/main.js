@@ -804,8 +804,8 @@ function checkAllDivsForNews()
 		var cikNumber= $.trim($("#cikNumber" + currentId).html()); 
     var checkBigCharts; 
 
-		// We don't start checking BigCharts until 6:50 AM, 650 
-		if (getCurrentTime() > 700)
+        // We don't start checking BigCharts until 6:45 AM, 645 - the 9:30 ET opening candle is 15 min old by then, so no pre-market lows
+        if (getCurrentTime() >= 645)
 		{
     	checkBigCharts = $("#checkForBigCharts" + currentId).is(':checked')? "1": "0";
     }
@@ -1089,9 +1089,9 @@ console.log(symbolArray);
 
 						var bigChartsDifference = calculateBigChartsDifference(currentId, bigChartsPrice); 
 
-						// We don't start checking BigCharts until 7:00 AM
+                        // We don't start checking BigCharts until 6:45 AM (same as the fetch gate)
 
-						if (getCurrentTime() > 652)
+                        if (getCurrentTime() >= 645)
 						{
 								if ($("#checkForBigCharts" + currentId).is(':checked'))
 								{
